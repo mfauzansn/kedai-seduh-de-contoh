@@ -1,0 +1,28 @@
+name: kedai_seduh
+version: "1.0.0"
+config-version: 2
+profile: kedai_seduh
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+# staging = view (murah, selalu segar); intermediate = ephemeral; marts = table (dibaca dashboard berkali-kali).
+models:
+  kedai_seduh:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: marts
+seeds:
+  kedai_seduh:
+    +schema: seeds
+
+flags:
+  send_anonymous_usage_stats: false

@@ -1,0 +1,9 @@
+# Profil ikut di repo (tanpa rahasia) supaya Codespaces dan CI langsung jalan.
+# KS_GUDANG: berkas DuckDB lokal (bawaan), atau "md:kedai_seduh" untuk MotherDuck (token di variabel motherduck_token).
+kedai_seduh:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('KS_GUDANG', '../warehouse.duckdb') }}"
+      threads: 4

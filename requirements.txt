@@ -1,0 +1,9 @@
+# Versi dikunci supaya Codespaces, laptop peserta, dan CI menjalankan hal yang sama (dicek 27 Nov 2026).
+dbt-core==1.11.17
+dbt-duckdb==1.11.1
+duckdb==2.0.1
+pandas==3.1.1
+polars==2.2.0
+pyarrow==26.0.1
+requests==2.34.2
+pytest

@@ -1,0 +1,26 @@
+# CI (sesi 10): tiap pull request menjalankan tes ingest dan dbt build di data rekaan yang sama.
+# Gagal = jangan di-merge. Cuaca mencoba API NASA dulu; kalau API gagal, berkas cadangan dipakai, jadi CI tidak merah
+# hanya karena API luar sedang turun.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: make uji
+      - run: make data
+      - name: ingest (cuaca dari API, cadangan kalau API gagal)
+        run: |
+          python ingest/ekstrak_app.py --sumber data/kedai-seduh/app.db --gudang warehouse.duckdb
+          python ingest/ekstrak_events.py --folder data/kedai-seduh/events --gudang warehouse.duckdb
+          python ingest/muat_keuangan.py --berkas data/kedai-seduh/keuangan/target_toko.csv --gudang warehouse.duckdb
+          python ingest/ekstrak_cuaca.py --gudang warehouse.duckdb --cadangan data/kedai-seduh/cuaca_cadangan.json
+      - run: make dbt

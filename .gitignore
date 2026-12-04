@@ -1,0 +1,8 @@
+warehouse.duckdb*
+data/kedai-seduh/*
+!data/kedai-seduh/cuaca_cadangan.json
+kedai_dbt/target/
+kedai_dbt/logs/
+kedai_dbt/dbt_packages/
+__pycache__/
+.venv/

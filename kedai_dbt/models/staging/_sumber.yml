@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: app
+    description: Database operasional aplikasi Kedai Seduh, dimuat bertahap oleh ingest/ekstrak_app.py (semua kolom teks).
+    schema: raw_app
+    loaded_at_field: _dimuat_pada
+    freshness:
+      warn_after: {count: 26, period: hour}
+      error_after: {count: 50, period: hour}
+    tables:
+      - name: stores
+      - name: products
+      - name: customers
+      - name: orders
+      - name: order_items
+      - name: payments
+  - name: events
+    schema: raw_events
+    tables:
+      - name: app_events
+  - name: keuangan
+    schema: raw_keuangan
+    tables:
+      - name: target_toko
+  - name: cuaca
+    schema: raw_cuaca
+    tables:
+      - name: harian
