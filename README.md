@@ -1,5 +1,7 @@
 # Kedai Seduh: proyek Data Engineering
 
+Oleh: Sari Contoh, 2027
+
 Repo latihanmu selama Bootcamp Data Engineering anakdata. Kedai Seduh adalah jaringan kedai kopi **rekaan**; datanya
 dibangkitkan program di `data/generator/`, jadi angkanya sama di laptop siapa pun.
 
