@@ -5,3 +5,5 @@ models:
     columns:
       - name: order_id
         data_tests: [unique, not_null]
+      - name: store_id
+        data_tests: [not_null]
